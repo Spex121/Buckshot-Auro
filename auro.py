@@ -12,7 +12,7 @@ from lang import language
 
 # Base variable
 console = Console()
-current_version = "v0.1.5-beta"
+current_version = "v0.1.5-beta1"
 config_app = {
     "language": "",
     "pre_update": None,
@@ -40,14 +40,28 @@ def config():
         console.print("[red]Configuration file not found![/red]")
         time.sleep(1)
     except json.JSONDecodeError:
-        console.print("\n[red]The configuration file is invalid![/red]\n")
+        console.print("\n[red]The configuration file is corrupted!![/red]\n")
+        time.sleep(2)
         console.print_exception()
-        time.sleep(1.6)
-    if copy_config_app:
-        config_app = copy_config_app
-    lang_code = config_app["language"]
-    if lang_code:
-        t = language[lang_code]
+        time.sleep(1)
+    if (
+        not isinstance(copy_config_app, dict)
+        or not isinstance(copy_config_app.get("language"), str)
+        or copy_config_app["language"] not in language
+        or copy_config_app.get("style") not in (1, 2)
+        or not isinstance(copy_config_app.get("shot_history"), bool)
+        or not isinstance(copy_config_app.get("pre_update"), bool)
+        or not isinstance(copy_config_app.get("smart_shot_prediction"), bool)
+    ):
+        if not copy_config_app.get("language") == config_app.get("language"):
+            console.print("\n[red]The configuration file is invalid![/red]\n")
+            time.sleep(2)
+    else:
+        if copy_config_app:
+            config_app = copy_config_app
+        lang_code = config_app["language"]
+        if lang_code:
+            t = language[lang_code]
 
 
 # Updater
