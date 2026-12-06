@@ -12,7 +12,7 @@ from lang import language
 
 # Base variable
 console = Console()
-current_version = "v0.1.5-beta1"
+current_version = "v0.1.5-beta.1"
 config_app = {
     "language": "",
     "pre_update": None,
